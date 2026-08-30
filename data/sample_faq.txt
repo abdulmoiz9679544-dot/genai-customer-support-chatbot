@@ -1,0 +1,12 @@
+Business FAQ
+Q: What are your delivery hours?
+A: We deliver every day from 10 AM to 10 PM.
+
+Q: How long does delivery take?
+A: Standard delivery usually takes 30 to 45 minutes.
+
+Q: Can I cancel an order?
+A: A placed order can be cancelled while its status is PLACED.
+
+Q: How do I track my order?
+A: Ask the chatbot "track my order" and it will show your latest order status.

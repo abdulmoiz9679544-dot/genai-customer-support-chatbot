@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Support Bot</title><link rel="stylesheet" href="/static/style.css"></head><body><div class="layout"><aside><h2>My Chats</h2><button onclick="newChat()">+ New Chat</button><div id="chatList">{% for c in chats %}<button class="chatitem" onclick="loadChat({{c.id}})">{{c.title}}</button>{% endfor %}</div><a href="/logout">Logout</a></aside><main><header><h1>Customer Support</h1><span>Hi, {{session.user_name}}</span></header><div id="messages" class="messages"><p class="muted">Create a chat and ask an FAQ or request an order action.</p></div><form id="form"><input id="msg" placeholder="Ask a question or say: order 2 pizzas" autocomplete="off"><button>Send</button></form></main></div><script>
+let cid=null;
+async function newChat(){let r=await fetch('/api/chats',{method:'POST'});let x=await r.json();location.reload();cid=x.id;}
+async function loadChat(id){cid=id;let r=await fetch('/api/chats/'+id);let x=await r.json();render(x.messages);}
+function render(ms){let el=document.getElementById('messages');el.innerHTML=ms.map(m=>`<div class="msg ${m.role}"><b>${m.role}</b><p>${escapeHtml(m.content)}</p></div>`).join('');el.scrollTop=el.scrollHeight;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+document.getElementById('form').onsubmit=async e=>{e.preventDefault();if(!cid){await newChat();return;}let input=document.getElementById('msg');let text=input.value;input.value='';let r=await fetch('/api/chat/'+cid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});let x=await r.json();loadChat(cid);};
+</script></body></html>

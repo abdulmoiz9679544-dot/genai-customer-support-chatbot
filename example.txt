@@ -1,0 +1,5 @@
+OPENAI_API_KEY=AQ.Ab8RN6JI1y479wKvwr7ydjqz-GVrEskkwl62QXhv8Hj8mPMykg
+MODEL=gpt-4o-mini
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=admin123
+SECRET_KEY=change-this-secret
